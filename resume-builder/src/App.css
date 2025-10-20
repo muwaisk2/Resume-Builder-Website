@@ -1,0 +1,640 @@
+/* =========================================== */
+/* === 1. ROOT VARIABLES (THEME SWITCHING) === */
+/* =========================================== */
+:root {
+  /* COLORS: Base */
+  --clr-blue-accent: #007aff;
+  --clr-text-primary: #f5f6fa;
+  --clr-text-secondary: #dce3f0;
+  --clr-error: #ff4d4d;
+  
+  /* COLORS: Backgrounds (Dark Mode Default) */
+  --clr-bg-primary: linear-gradient(145deg, #0b0c10, #16181d);
+  --clr-bg-secondary: rgba(255, 255, 255, 0.05);
+  --clr-bg-card-section: rgba(255, 255, 255, 0.04);
+  --clr-bg-input: rgba(0, 0, 0, 0.25);
+
+  /* COLORS: Borders & Accents */
+  --clr-border-card: rgba(255, 255, 255, 0.1);
+  --clr-border-input: rgba(255, 255, 255, 0.2);
+  --clr-username-bright: #39ff14; 
+  
+  /* NEW: Title Cycling Colors */
+  --clr-cycle-1: #ff00ff; /* Magenta */
+  --clr-cycle-2: #00ffff; /* Cyan */
+  --clr-cycle-3: #ff4500; /* OrangeRed */
+  --clr-cycle-4: #00ff00; /* Lime */
+
+  /* COLORS: Alerts */
+  --clr-alert-success-bg: #1f643f;
+  --clr-alert-error-bg: #801818;
+  --clr-alert-text: #fff;
+
+  /* COLORS: Menu */
+  --clr-menu-bg: rgba(25, 25, 35, 0.95);
+  --clr-menu-item-text: #e0e6f0;
+  --clr-menu-item-hover: rgba(255, 255, 255, 0.1);
+
+  /* SHADOWS & RADIUS */
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --shadow-float: 0 8px 30px rgba(0, 0, 0, 0.3);
+  --radius-primary: 28px;
+  --radius-secondary: 16px;
+  
+  /* TRANSITIONS */
+  --transition-primary: all 0.5s ease;
+  --transition-cubic: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* === LIGHT MODE OVERRIDES === */
+[data-theme='light'] {
+  /* COLORS: Base */
+  --clr-text-primary: #1f2937;
+  --clr-text-secondary: #4b5563;
+  --clr-username-bright: #00bfff;
+  
+  /* COLORS: Backgrounds */
+  --clr-bg-primary: #f0f2f5;
+  --clr-bg-secondary: rgba(255, 255, 255, 0.9);
+  --clr-bg-card-section: #ffffff;
+  --clr-bg-input: #e5e7eb;
+
+  /* COLORS: Borders */
+  --clr-border-card: rgba(0, 0, 0, 0.1);
+  --clr-border-input: rgba(0, 0, 0, 0.2);
+  --clr-button-gradient: linear-gradient(135deg, #007aff, #4a90e2);
+  
+  /* COLORS: Alerts */
+  --clr-alert-success-bg: #d4edda;
+  --clr-alert-error-bg: #f8d7da;
+  --clr-alert-text-success: #155724;
+  --clr-alert-text-error: #721c24;
+
+  /* COLORS: Menu */
+  --clr-menu-bg: rgba(255, 255, 255, 0.95);
+  --clr-menu-item-text: #1f2937;
+  --clr-menu-item-hover: #e5e7eb;
+
+  /* SHADOWS */
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --shadow-float: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================== */
+/* === 2. BASE & UTILITIES === */
+/* =========================================== */
+
+/* === RESET === */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', 'Archivo', sans-serif;
+  background: var(--clr-bg-primary);
+  color: var(--clr-text-primary);
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* === CONTAINERS === */
+.dashboard-page, .dashboard, .auth-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  text-align: center;
+  gap: 3rem;
+  animation: fadeIn 0.8s ease-in-out forwards;
+}
+.auth-wrap {
+    height: 100vh;
+    padding: 0;
+}
+.dashboard-content {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* === TYPOGRAPHY (UPDATED FOR COLOR CYCLE) === */
+h1, .big-title {
+  /* Increased size and weight for impact */
+  font-size: 11rem; 
+  font-weight: 50000; 
+  margin-bottom: 2rem;
+  letter-spacing: 5.2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px var(--clr-cycle-1), 0 0 20px var(--clr-cycle-2), 0 0 30px var(--clr-cycle-3), 0 0 40px var(--clr-cycle-4);
+  
+  /* Apply animation for breathing color cycle */
+  animation: color-breathe 8s ease-in-out infinite, floatTitle 4s ease-in-out infinite;
+
+  /* Initial color setup (will be overridden by keyframes) */
+  background: linear-gradient(90deg, var(--clr-cycle-1), var(--clr-cycle-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Light Mode Title Adjustment (Keep for theme consistency, though animation overrides it) */
+[data-theme='light'] h1, [data-theme='light'] .big-title {
+  background: linear-gradient(90deg, #1e90ff, #0056d6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2, .user-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 2.5rem 0 3rem 0;
+  color: var(--clr-text-secondary);
+  animation: fadeUp 1.8s ease forwards;
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+h3 {
+  font-weight: 600;
+  font-size: 1.4rem; 
+  margin-bottom: 1rem;
+  color: var(--clr-text-secondary);
+  text-align: left;
+}
+
+h4 {
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    text-align: left;
+}
+
+.username, .user-title span {
+  color: var(--clr-username-bright); 
+  font-size: 1em; 
+  font-weight: 900;
+  animation: glowPulseBright 2.5s infinite ease-in-out; 
+}
+
+/* === INPUTS & TEXT AREAS === */
+input, textarea, select {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--clr-border-input);
+  background: var(--clr-bg-input);
+  color: var(--clr-text-primary);
+  font-size: 16px;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+textarea {
+    min-height: 100px;
+}
+
+input:focus, textarea:focus {
+  border-color: #0099ff;
+  background: rgba(0, 0, 0, 0.4);
+  outline: none;
+  transform: scale(1.005);
+  box-shadow: 0 0 10px rgba(0, 153, 255, 0.6);
+}
+
+/* === UTILITY CLASSES === */
+.error {
+    color: var(--clr-error);
+    font-size: 0.9rem;
+    padding: 5px 0;
+}
+.muted {
+    color: var(--clr-text-secondary);
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* =========================================== */
+/* === 3. COMPONENTS: BUTTONS & LINKS === */
+/* =========================================== */
+
+button, .btn {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #0066ff, #0099ff);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-secondary);
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 0 22px rgba(0, 153, 255, 0.45);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 122, 255, 0.7), 0 0 40px rgba(0, 204, 255, 0.5);
+}
+
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    color: var(--clr-text-primary);
+}
+.btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+[data-theme='light'] button, [data-theme='light'] .btn {
+    background: var(--clr-button-gradient);
+    box-shadow: 0 6px 20px rgba(0, 122, 255, 0.3);
+    color: white;
+}
+[data-theme='light'] .btn.secondary {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--clr-text-primary);
+}
+[data-theme='light'] .btn.secondary:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================== */
+/* === 4. COMPONENTS: CARDS & SECTIONS === */
+/* =========================================== */
+
+/* === MAIN CARD WRAPPER (Auth & Editor Shell) === */
+.auth-card, .editor-shell, .card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  width: 90%;
+  max-width: 700px;
+  padding: 3rem;
+  background: var(--clr-bg-secondary);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-primary);
+  border: 1px solid var(--clr-border-card);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-cubic);
+}
+.auth-card {
+    max-width: 450px;
+    align-items: center;
+}
+.editor-shell {
+    max-width: 900px;
+}
+.integrations-card {
+    align-items: flex-start;
+}
+
+/* Hover Animation */
+.editor-shell:hover, .card:not(.floating-menu-panel):hover, .resume-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 35px rgba(0, 200, 255, 0.3);
+}
+[data-theme='light'] .editor-shell:hover, [data-theme='light'] .card:not(.floating-menu-panel):hover, [data-theme='light'] .resume-card:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15), 0 0 15px rgba(0, 122, 255, 0.2);
+}
+
+/* === SECTION CARDS (Nested inside main card) === */
+.editor-section, .section-editor {
+    width: 100%;
+    padding: 2rem;
+    border-radius: 20px;
+    background: var(--clr-bg-card-section);
+    border: 1px solid var(--clr-border-card);
+    backdrop-filter: blur(16px);
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.editor-section:hover, .section-editor:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 122, 255, 0.15);
+}
+[data-theme='light'] .editor-section:hover, [data-theme='light'] .section-editor:hover {
+    background: #f8f9fa;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================== */
+/* === 5. MODULES: RESUME LIST & EDITOR === */
+/* =========================================== */
+
+.resume-list {
+    width: 100%;
+    max-width: 900px;
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.resumes-grid {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.resume-card {
+    flex: 0 1 320px; 
+    max-width: 45%; 
+    min-width: 250px;
+    padding: 1.5rem;
+    border-radius: var(--radius-secondary);
+    background: var(--clr-bg-card-section);
+    transition: var(--transition-primary);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    border: 1px solid var(--clr-border-card);
+}
+.resume-card .card-actions {
+    margin-top: 1rem;
+    width: 100%;
+    justify-content: center;
+}
+
+/* Resume Editor Specifics */
+.resume-editor {
+    width: 100%;
+    max-width: 900px;
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+.resume-editor > h3, .resume-editor > .input, .resume-editor > .logo-upload, .resume-editor > div {
+    width: 100%;
+}
+.resume-editor .logo-upload {
+    align-items: flex-start;
+}
+.resume-editor > div:last-child {
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Integration Editor Specifics */
+.integration-row {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    align-items: center;
+}
+.integration-row label {
+    min-width: 150px;
+    text-align: left;
+    font-weight: 500;
+}
+.integration-row input {
+    flex-grow: 1;
+}
+
+/* Auth Mode Switch */
+.mode-switch {
+    display: flex;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+.mode-switch button {
+    flex: 1;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--clr-border-card);
+    color: var(--clr-text-primary);
+    border-radius: 10px;
+    margin: 0 5px;
+    transition: all 0.3s ease;
+}
+.mode-switch button.active {
+    background: var(--clr-blue-accent);
+    border-color: var(--clr-blue-accent);
+    box-shadow: 0 0 15px rgba(0, 122, 255, 0.5);
+    transform: scale(1.05);
+}
+
+/* =========================================== */
+/* === 6. MODULES: FLOATING MENU === */
+/* =========================================== */
+
+.floating-menu-btn, .menu-icon {
+  position: fixed;
+  top: 40px;
+  left: 40px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--clr-border-card);
+  color: #fff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-float);
+  animation: floatY 4s ease-in-out infinite;
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-menu-panel {
+  position: fixed;
+  top: 115px;
+  left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--clr-menu-bg);
+  backdrop-filter: blur(18px);
+  padding: 1.2rem;
+  border-radius: var(--radius-secondary);
+  border: 1px solid var(--clr-border-card);
+  animation: slideDown 0.4s ease forwards;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.floating-menu-panel button {
+    background: transparent;
+    color: var(--clr-menu-item-text);
+    border-radius: 10px;
+}
+.floating-menu-panel button:hover {
+    background: var(--clr-menu-item-hover);
+    box-shadow: none;
+}
+
+/* =========================================== */
+/* === 7. MODULES: APP ALERTS === */
+/* =========================================== */
+
+.app-alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px); 
+    z-index: 1500;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    min-width: 300px;
+    max-width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid;
+    animation: alertSlideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+                   alertFadeOut 0.4s cubic-bezier(0.55, 0.085, 0.68, 0.53) 4s forwards;
+}
+
+.app-alert.success {
+    background-color: var(--clr-alert-success-bg);
+    color: var(--clr-alert-text);
+    border-color: color-mix(in srgb, var(--clr-alert-success-bg) 80%, white);
+}
+
+.app-alert.error {
+    background-color: var(--clr-alert-error-bg);
+    color: var(--clr-alert-text);
+    border-color: color-mix(in srgb, var(--clr-alert-error-bg) 80%, white);
+}
+
+/* Light mode specific alert text color adjustment */
+[data-theme='light'] .app-alert.success {
+    color: var(--clr-alert-text-success);
+    border-color: color-mix(in srgb, var(--clr-alert-success-bg) 80%, black);
+}
+[data-theme='light'] .app-alert.error {
+    color: var(--clr-alert-text-error);
+    border-color: color-mix(in srgb, var(--clr-alert-error-bg) 80%, black);
+}
+
+
+/* =========================================== */
+/* === 8. KEYFRAMES & ANIMATIONS (UPDATED) === */
+/* =========================================== */
+
+/* NEW: Breathing Color Cycle Animation for H1 */
+@keyframes color-breathe {
+    0% {
+        background-image: linear-gradient(90deg, var(--clr-cycle-1), var(--clr-cycle-2));
+        text-shadow: 0 0 10px var(--clr-cycle-1);
+    }
+    25% {
+        background-image: linear-gradient(90deg, var(--clr-cycle-2), var(--clr-cycle-3));
+        text-shadow: 0 0 15px var(--clr-cycle-2);
+    }
+    50% {
+        background-image: linear-gradient(90deg, var(--clr-cycle-3), var(--clr-cycle-4));
+        text-shadow: 0 0 10px var(--clr-cycle-3);
+    }
+    75% {
+        background-image: linear-gradient(90deg, var(--clr-cycle-4), var(--clr-cycle-1));
+        text-shadow: 0 0 15px var(--clr-cycle-4);
+    }
+    100% {
+        background-image: linear-gradient(90deg, var(--clr-cycle-1), var(--clr-cycle-2));
+        text-shadow: 0 0 10px var(--clr-cycle-1);
+    }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatTitle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glowPulseBright {
+  0% { text-shadow: 0 0 8px rgba(57, 255, 20, 0.4); }
+  50% { text-shadow: 0 0 25px rgba(57, 255, 20, 1); }
+  100% { text-shadow: 0 0 8px rgba(57, 255, 20, 0.4); }
+}
+
+@keyframes alertSlideIn {
+    0% { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+@keyframes alertFadeOut {
+    0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    80% { opacity: 1; transform: translateX(-50%) translateY(0); } 
+    100% { opacity: 0; transform: translateX(-50%) translateY(-100px); }
+}
+
+/* =========================================== */
+/* === 9. MEDIA QUERIES (RESPONSIVENESS) === */
+/* =========================================== */
+
+@media (max-width: 600px) {
+    .resume-card {
+        flex: 0 1 100%;
+        max-width: 90%;
+        min-width: unset;
+    }
+
+    .floating-menu-btn {
+        top: 20px;
+        left: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+    .floating-menu-panel {
+        top: 85px;
+        left: 20px;
+    }
+
+    /* Adjusted H1 size for small screens */
+    h1, .big-title {
+        font-size: 3.5rem; 
+        margin-bottom: 1rem;
+    }
+
+    .dashboard-page {
+        padding: 4rem 1rem;
+    }
+}
