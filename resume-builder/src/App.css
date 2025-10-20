@@ -128,10 +128,10 @@ html, body, #root {
 /* === TYPOGRAPHY (UPDATED FOR COLOR CYCLE) === */
 h1, .big-title {
   /* Increased size and weight for impact */
-  font-size: 11rem; 
+  font-size: 5rem; 
   font-weight: 50000; 
   margin-bottom: 2rem;
-  letter-spacing: 5.2px;
+  letter-spacing: 2px;
   text-transform: uppercase;
   text-shadow: 0 0 10px var(--clr-cycle-1), 0 0 20px var(--clr-cycle-2), 0 0 30px var(--clr-cycle-3), 0 0 40px var(--clr-cycle-4);
   
