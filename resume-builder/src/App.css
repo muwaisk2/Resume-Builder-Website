@@ -31,7 +31,7 @@
   --clr-alert-text: #fff;
 
   /* COLORS: Menu */
-  --clr-menu-bg: rgba(25, 25, 35, 0.95);
+  --clr-menu-bg: rgba(25, 25, 35, 1); /* MODIFIED: Set background to opaque (1) */
   --clr-menu-item-text: #e0e6f0;
   --clr-menu-item-hover: rgba(255, 255, 255, 0.1);
 
@@ -71,7 +71,7 @@
   --clr-alert-text-error: #721c24;
 
   /* COLORS: Menu */
-  --clr-menu-bg: rgba(255, 255, 255, 0.95);
+  --clr-menu-bg: rgba(255, 255, 255, 1); /* MODIFIED: Set background to opaque (1) */
   --clr-menu-item-text: #1f2937;
   --clr-menu-item-hover: #e5e7eb;
 
@@ -128,7 +128,7 @@ html, body, #root {
 /* === TYPOGRAPHY (UPDATED FOR COLOR CYCLE) === */
 h1, .big-title {
   /* Increased size and weight for impact */
-  font-size: 5rem; 
+  font-size: 4rem; 
   font-weight: 50000; 
   margin-bottom: 2rem;
   letter-spacing: 2px;
@@ -152,8 +152,8 @@ h1, .big-title {
 }
 
 h2, .user-title {
-  font-size: 5.5rem;
-  font-weight: 50000;
+  font-size: 1.8rem;
+  font-weight: 700;
   margin: 2.5rem 0 3rem 0;
   color: var(--clr-text-secondary);
   animation: fadeUp 1.8s ease forwards;
@@ -442,7 +442,7 @@ button:hover, .btn:hover {
 }
 
 /* =========================================== */
-/* === 6. MODULES: FLOATING MENU === */
+/* === 6. MODULES: FLOATING MENU (MODIFIED) === */
 /* =========================================== */
 
 .floating-menu-btn, .menu-icon {
@@ -475,7 +475,9 @@ button:hover, .btn:hover {
   flex-direction: column;
   gap: 12px;
   background: var(--clr-menu-bg);
-  backdrop-filter: blur(18px);
+  /* backdrop-filter: blur(18px); - REMOVED for full opacity */
+  opacity: 1; /* NEW: Enforce 100% opacity */
+  z-index: 1001; /* NEW: Higher z-index to ensure overlap */
   padding: 1.2rem;
   border-radius: var(--radius-secondary);
   border: 1px solid var(--clr-border-card);
@@ -515,7 +517,7 @@ button:hover, .btn:hover {
     gap: 10px;
     border: 1px solid;
     animation: alertSlideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
-                   alertFadeOut 0.4s cubic-bezier(0.55, 0.085, 0.68, 0.53) 4s forwards;
+                alertFadeOut 0.4s cubic-bezier(0.55, 0.085, 0.68, 0.53) 4s forwards;
 }
 
 .app-alert.success {
@@ -596,45 +598,64 @@ button:hover, .btn:hover {
 }
 
 @keyframes alertSlideIn {
-    0% { transform: translateX(-50%) translateY(-100px); opacity: 0; }
-    100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+    0% { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(0); opacity: 1; }
 }
 @keyframes alertFadeOut {
-    0% { opacity: 1; transform: translateX(-50%) translateY(0); }
-    80% { opacity: 1; transform: translateX(-50%) translateY(0); } 
-    100% { opacity: 0; transform: translateX(-50%) translateY(-100px); }
+    0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    80% { opacity: 1; transform: translateX(-50%) translateY(0); } 
+    100% { opacity: 0; transform: translateX(-50%) translateY(-100px); }
 }
 
 /* =========================================== */
-/* === 9. MEDIA QUERIES (RESPONSIVENESS) === */
+/* === 9. MEDIA QUERIES (RESPONSIVENESS - MODIFIED) === */
 /* =========================================== */
 
 @media (max-width: 600px) {
-    .resume-card {
-        flex: 0 1 100%;
-        max-width: 90%;
-        min-width: unset;
+    /* Adjusted H1 size for small screens */
+    h1, .big-title {
+        font-size: 2.5rem; /* Reduced size further for very small screens */
+        margin-bottom: 1rem;
+    }
+    
+    .dashboard-page, .dashboard, .auth-wrap {
+      padding: 3rem 1rem; /* Slightly reduced overall padding */
+      gap: 2rem;
     }
 
-    .floating-menu-btn {
-        top: 20px;
-        left: 20px;
-        width: 50px;
-        height: 50px;
+    /* Cards and Sections */
+    .auth-card, .editor-shell, .card {
+        padding: 2rem 1.5rem; /* Reduced padding inside main cards */
+        width: 100%; /* Ensure they take full width */
+        max-width: unset;
+    }
+    .editor-section, .section-editor {
+        padding: 1.5rem; /* Reduced padding inside nested sections */
+    }
+
+    /* Resume List/Grid */
+    .resume-list {
+      padding: 1rem 0;
+    }
+    .resume-card {
+        flex: 0 1 100%;
+        max-width: 100%;
+        min-width: unset;
+    }
+    .resumes-grid {
+      gap: 1rem;
+    }
+
+    /* Floating Menu */
+    .floating-menu-btn, .menu-icon {
+        top: 15px; /* Moved up slightly */
+        left: 15px; /* Moved in slightly */
+        width: 48px;
+        height: 48px;
         font-size: 18px;
     }
     .floating-menu-panel {
-        top: 85px;
-        left: 20px;
-    }
-
-    /* Adjusted H1 size for small screens */
-    h1, .big-title {
-        font-size: 3.5rem; 
-        margin-bottom: 1rem;
-    }
-
-    .dashboard-page {
-        padding: 4rem 1rem;
+        top: 75px; /* Adjusted position to be below the smaller button */
+        left: 15px;
     }
 }
